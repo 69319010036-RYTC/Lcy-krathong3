@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ลอยกระทง 3D — คืนวันเพ็ญริมสายน้ำ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-title">🪷 ลอยกระทง 3D</div>
+      <div class="brand-sub">คืนวันเพ็ญริมสายน้ำ • งานวัดกลางแสงจันทร์</div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-follow" class="icon-btn" title="สลับติดตามกระทงล่าสุด" style="display:none;">
+        🎯 ตามกระทงของฉัน
+      </button>
+      <button id="btn-camera-reset" class="icon-btn" title="รีเซ็ตมุมกล้อง">
+        🎥 มุมมองหลัก
+      </button>
+      <button id="btn-sound" class="icon-btn" title="เสียงบรรยากาศริมน้ำ">
+        🔇 เสียงบรรยากาศ
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">✨ ปล่อยกระทงลงสู่สายน้ำแล้ว</div>
+
+  <div class="panel-wrapper" id="panel-wrapper">
+    <div class="panel">
+      <div class="panel-header" id="panel-header">
+        <div class="panel-title">🕯️ ร่วมอธิษฐานและลอยกระทง</div>
+        <button class="collapse-toggle" id="collapse-btn" type="button" aria-label="ย่อหรือขยายหน้าต่าง">⌄</button>
+      </div>
+
+      <form id="krathong-form">
+        <span class="section-label">เลือกแบบกระทง</span>
+        <div class="krathong-grid" id="krathong-grid">
+          <button type="button" class="krathong-option selected" data-type="banana">
+            <div class="krathong-swatch" style="background: radial-gradient(circle, #ffd54f 22%, #2e7d32 70%);">🌿</div>
+            <div class="krathong-name">ใบตอง<br>ดั้งเดิม</div>
+          </button>
+          <button type="button" class="krathong-option" data-type="lotus">
+            <div class="krathong-swatch" style="background: radial-gradient(circle, #fff3e0 20%, #f48fb1 75%);">🪷</div>
+            <div class="krathong-name">ดอกบัว<br>ชมพู</div>
+          </button>
+          <button type="button" class="krathong-option" data-type="bread">
+            <div class="krathong-swatch" style="background: radial-gradient(circle, #ffe082 25%, #c68642 78%);">🍞</div>
+            <div class="krathong-name">ขนมปัง<br>รักษ์โลก</div>
+          </button>
+          <button type="button" class="krathong-option" data-type="coconut">
+            <div class="krathong-swatch" style="background: radial-gradient(circle, #ffd54f 25%, #4e342e 78%);">🥥</div>
+            <div class="krathong-name">กะลา<br>ทองคำ</div>
+          </button>
+        </div>
+
+        <div class="field">
+          <input
+            id="input-name"
+            class="input"
+            type="text"
+            maxlength="28"
+            placeholder="ชื่อของคุณ (เช่น ณัฐวุฒิ)"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field">
+          <textarea
+            id="input-wish"
+            class="textarea"
+            maxlength="90"
+            placeholder="พิมพ์คำอธิษฐาน... (เช่น ขอให้มีความสุข สุขภาพแข็งแรง)"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="launch-btn">
+          ✨ ปล่อยกระทงลงน้ำ
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="hud-right">
+    <div class="stat-pill">🕯️ กระทงในสายน้ำ <strong id="krathong-count">0</strong> ลำ</div>
+    <div class="hint-text">ลากเพื่อหมุนมุมมอง • เลื่อนลูกกลิ้งเพื่อซูม</div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
